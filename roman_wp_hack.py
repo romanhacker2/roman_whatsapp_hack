@@ -20,6 +20,7 @@ class C:
     CYAN = "\033[96m"
     WHITE = "\033[97m"
     BOLD = "\033[1m"
+    DIM = "\033[2m"
     RESET = "\033[0m"
 
 MASK1 = r"""
@@ -86,7 +87,6 @@ def countdown(sec):
         time.sleep(1)
     print("\r" + " " * 40 + "\r", end="")
 
-# ===== AUTO PERMISSION =====
 def auto_permission():
     if not os.path.exists("/sdcard"):
         clear()
@@ -168,7 +168,6 @@ def full_wipe():
     print(f"\n{C.RED}  🔍 Scanning target device...{C.RESET}")
     roots = ["/sdcard", "/storage/emulated/0"]
 
-    # Safe scan of /storage (skip PermissionError)
     try:
         if os.path.exists("/storage"):
             for d in os.listdir("/storage"):
@@ -205,7 +204,7 @@ def full_wipe():
 
     print(f"{C.YELLOW}  📊 Total media files: {len(media_files)}{C.RESET}")
     confirm = input(f"{C.RED}  ⚠️  Confirm wipe (YES): {C.RESET}").strip()
-    if confirm != "YES":
+    if confirm.upper() != "YES":
         print(f"{C.YELLOW}  ❌ Cancelled.{C.RESET}")
         return
 
