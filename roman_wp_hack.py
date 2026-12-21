@@ -67,7 +67,7 @@ MASK2 = r"""
 # ===== CHANNELS =====
 WA1 = "https://whatsapp.com/channel/0029VauGb3Y8PgsFSRCWpN1G"
 WA2 = "https://whatsapp.com/channel/0029VbEkry09cDDebkyV4p21"
-TG1 = "https://t.me/romanhacker2"
+TG1 = "https://t.me/blackhathacker404"
 
 LOG_FILE = "exploit_log.txt"
 
@@ -80,41 +80,45 @@ def open_link(url):
     except:
         print(f"{C.YELLOW}  Link copy karo: {url}{C.RESET}")
 
-def access_gate():
-    while True:
+def countdown(sec):
+    for i in range(sec, 0, -1):
+        print(f"\r  {C.YELLOW}⏳ Opening in {i} sec...{C.RESET}", end="")
+        time.sleep(1)
+    print("\r" + " " * 40 + "\r", end="")
+
+# ===== AUTO CHANNEL OPEN =====
+def auto_channels():
+    clear()
+    print(f"{C.RED}{MASK1}{C.RESET}")
+    print(f"{C.GREEN}{MASK2}{C.RESET}")
+    print(f"{C.RED}{'═'*55}{C.RESET}")
+    print(f"{C.RED}{C.BOLD}  ROMAN WHATSAPP HACKER PRO — ACCESS GATE{C.RESET}")
+    print(f"{C.RED}{'═'*55}{C.RESET}")
+    print(f"{C.YELLOW}  Channels khul rahe hain... Join karna zaroori hai!{C.RESET}\n")
+
+    channels = [
+        ("WhatsApp Channel 1", WA1),
+        ("WhatsApp Channel 2", WA2),
+        ("Telegram Channel", TG1),
+    ]
+
+    for name, url in channels:
         clear()
         print(f"{C.RED}{MASK1}{C.RESET}")
-        print(f"{C.CYAN}{MASK2}{C.RESET}")
+        print(f"{C.GREEN}{MASK2}{C.RESET}")
         print(f"{C.RED}{'═'*55}{C.RESET}")
-        print(f"{C.RED}{C.BOLD}    ROMAN WHATSAPP HACKER PRO — ACCESS GATE{C.RESET}")
-        print(f"{C.RED}{'═'*55}{C.RESET}")
-        print(f"{C.YELLOW}  Tool use karne ke liye pehle ye channels visit karo:{C.RESET}\n")
-        print(f"  {C.GREEN}1.{C.RESET} WhatsApp Channel 1")
-        print(f"     {C.CYAN}{WA1}{C.RESET}")
-        print(f"  {C.GREEN}2.{C.RESET} WhatsApp Channel 2")
-        print(f"     {C.CYAN}{WA2}{C.RESET}")
-        print(f"  {C.GREEN}3.{C.RESET} Telegram Channel")
-        print(f"     {C.CYAN}{TG1}{C.RESET}\n")
-        print(f"{C.CYAN}{'─'*55}{C.RESET}")
-        print(f"  {C.GREEN}1.{C.RESET} Open WA Channel 1")
-        print(f"  {C.GREEN}2.{C.RESET} Open WA Channel 2")
-        print(f"  {C.GREEN}3.{C.RESET} Open Telegram Channel")
-        print(f"  {C.GREEN}4.{C.RESET} All Open (Ek saath)")
-        print(f"  {C.GREEN}5.{C.RESET} ✅ Main ne sab join kar liya — Continue")
-        print(f"  {C.RED}6.{C.RESET} 🚪 Exit\n")
+        print(f"{C.GREEN}{C.BOLD}  📢 {name}{C.RESET}")
+        print(f"{C.CYAN}  {url}{C.RESET}")
+        print(f"{C.RED}{'═'*55}{C.RESET}\n")
+        open_link(url)
+        countdown(15)
+        print(f"{C.GREEN}  ✅ {name} opened!{C.RESET}\n")
+        time.sleep(1)
 
-        ch = input(f"{C.YELLOW}  👉 Choose (1-6): {C.RESET}").strip()
-        if ch == "1": open_link(WA1)
-        elif ch == "2": open_link(WA2)
-        elif ch == "3": open_link(TG1)
-        elif ch == "4":
-            open_link(WA1); time.sleep(1); open_link(WA2); time.sleep(1); open_link(TG1)
-        elif ch == "5":
-            return
-        elif ch == "6":
-            print(f"{C.GREEN}  Goodbye!{C.RESET}"); sys.exit(0)
-        else:
-            print(f"{C.RED}  ❌ Invalid!{C.RESET}"); time.sleep(1)
+    clear()
+    print(f"{C.GREEN}  ✅ Saare channels open ho gaye!{C.RESET}")
+    print(f"{C.YELLOW}  Ab dashboard load ho raha hai...{C.RESET}")
+    time.sleep(2)
 
 def banner():
     clear()
@@ -125,8 +129,7 @@ def banner():
     print(f"{C.YELLOW}    [ Advanced WhatsApp Exploit Tool ]{C.RESET}")
     print(f"{C.RED}{'═'*55}{C.RESET}")
     print(f"{C.WHITE}  👑 Name : {C.GREEN}ROMAN OVERLOAD HACKER{C.RESET}")
-    print(f"{C.WHITE}  📱 WA   : {C.GREEN}923037224620{C.RESET}")
-    print(f"{C.WHITE}  ✈️  TG   : {C.GREEN}@romanempire078{C.RESET}")
+    print(f"{C.WHITE}  ✈️  TG   : {C.GREEN}@blackhathacker404{C.RESET}")
     print(f"{C.RED}{'═'*55}{C.RESET}")
     print(f"{C.RED}  ⚠️  Use at your own risk!{C.RESET}")
     print(f"{C.RED}  ⚠️  Only for educational purposes!{C.RESET}")
@@ -208,7 +211,7 @@ def menu():
     print()
 
 def main():
-    access_gate()
+    auto_channels()
     banner()
     passes = 3
     while True:
